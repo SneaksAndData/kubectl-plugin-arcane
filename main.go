@@ -57,7 +57,7 @@ func main() {
 				defer func() {
 					shErr := shutDowner.Shutdown()
 					if shErr != nil {
-						err = errors.Join(shErr)
+						err = errors.Join(err, shErr)
 					}
 				}()
 
